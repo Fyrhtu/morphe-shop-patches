@@ -4,12 +4,34 @@ Personal [Morphe](https://github.com/MorpheApp) patches for Shopify's **Shop** A
 
 Shop 3.x is a Kotlin app (`com.shopify.shopnativeandroid`), not React Native. The bottom bar is a four-value tab enum (`Home`, `Agent` / `AiSearch`, `Explore` / `Search`, `Orders`). These patches use Morphe fingerprints against stable strings and resource names, so they do not depend on the obfuscated class names from one build.
 
+## Add this source in Morphe Manager
+
+Paste this into Morphe Manager, under **Sources → Add source**:
+
+```text
+github.com/Fyrhtu/morphe-shop-patches
+```
+
+The same source as a link: <https://morphe.software/add-source?github=Fyrhtu/morphe-shop-patches>
+
+Manager resolves a GitHub repository to the bundle manifest on the `main` branch:
+
+<https://raw.githubusercontent.com/Fyrhtu/morphe-shop-patches/refs/heads/main/patches-bundle.json>
+
+That file is written by the release workflow. It must contain a `version`, a `download_url` for `patches-<version>.mpp` on a GitHub Release, a `created_at`, and a `description`. `signature_download_url` stays empty unless the release is signed. Until the first release exists, `version` and `download_url` are empty and Manager cannot download a bundle.
+
+After a release is published, select **Shop** (`com.shopify.arrive`). Manager expects an **XAPK**. Leave both patches enabled and patch. Shop is signed by Shopify, so the patched build cannot update over the Play Store install.
+
 ## Patches
+
+<!-- PATCHES_START -->
 
 | Patch | What it changes |
 | --- | --- |
 | **Default to Orders tab** | The navigation state's default is the enum name `Home`, hardcoded in the no-arg constructor that builds `(selectedTab, listOf(selectedTab))`. The patch rewrites that string to `Orders`, which is the enum name of the Orders tab. |
 | **Hide suggested deals on Orders tab** | The Orders list draws two promotional Compose sections on top of the order rows: **Buy again** (`orders_list_buy_again_section_title`) and **Deals based on your orders** (`orders_list_deals_based_on_your_orders_section_title`). Each section function returns immediately, so those sections are not emitted. Order rows, empty states, and past-order links are separate functions and are not modified. |
+
+<!-- PATCHES_END -->
 
 Both patches are on by default.
 
@@ -27,14 +49,9 @@ Both patches are on by default.
 
 Only 3.21.0 is declared compatible. Nearby releases may still match, because the fingerprints key off the enum name `Home` and the two string resource names, but they have not been run.
 
-## Apply with Morphe Manager
-
-1. Install [Morphe Manager](https://github.com/MorpheApp/morphe-manager).
-2. Add this repository as a patch source (or install a released `.mpp` from Releases once one is published).
-3. Select **Shop**, version **3.21.0**. Manager expects an **XAPK** (that is how Uptodown distributes current Shop builds). APKMirror bundles of the same versionCode should contain the same base dex.
-4. Leave both patches enabled and patch. Install the result. Shop is signed by Shopify, so the patched build cannot update over the Play Store install; install it as its own package or uninstall the store build first. Morphe's own signer is used.
-
 ## Apply with Morphe Desktop CLI
+
+This is the manual path. The intended path is the source above, once a release exists.
 
 Morphe Desktop 2.5.0 was used for the test run. Patch the base module, or the XAPK if your CLI build accepts bundles:
 
@@ -62,7 +79,7 @@ INFO: Saved to shop-patched.apk
 
 The project follows the [Morphe patches template](https://github.com/MorpheApp/morphe-patches-template) (`app.morphe.patches` 2.1.2, patcher 2.7.0). There is no extension module: neither patch injects classes, so `buildAndroid` does not need an Android SDK.
 
-Morphe publishes the Gradle plugin and `app.morphe:morphe-patcher` to GitHub Packages, which requires a token even for public packages:
+Morphe publishes the Gradle plugin and `app.morphe:morphe-patcher` to GitHub Packages. That registry returns 401 without a token, including for public packages:
 
 ```sh
 export GITHUB_ACTOR=<github-user>
@@ -70,7 +87,9 @@ export GITHUB_TOKEN=<token with read:packages>
 ./gradlew buildAndroid
 ```
 
-The bundle is `patches/build/libs/patches-1.0.0.mpp`.
+The bundle is `patches/build/libs/patches-<version>.mpp`.
+
+Releases are created by [`.github/workflows/release.yml`](.github/workflows/release.yml) on a push to `main` that contains a `feat` or `fix` commit. semantic-release writes `patches-bundle.json`, builds the `.mpp`, and uploads it to a GitHub Release. Do not hand-edit `patches-bundle.json` or upload a bundle by hand.
 
 ## Limitations
 

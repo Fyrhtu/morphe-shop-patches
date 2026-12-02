@@ -16,10 +16,10 @@ patches {
     about {
         name = "Shop patches"
         description = "Personal patches for the Shopify Shop app"
-        source = "https://github.com/shoppatches/shop-patches"
-        author = "Shop patches"
+        source = "https://github.com/Fyrhtu/morphe-shop-patches"
+        author = "Fyrhtu"
         contact = "na"
-        website = "na"
+        website = "https://github.com/Fyrhtu/morphe-shop-patches"
         license = "GPLv3"
     }
 }
