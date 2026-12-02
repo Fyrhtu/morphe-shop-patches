@@ -9,18 +9,14 @@ Shop 3.x is a Kotlin app (`com.shopify.shopnativeandroid`), not React Native. Th
 Paste this into Morphe Manager, under **Sources → Add source**:
 
 ```text
-github.com/Fyrhtu/morphe-shop-patches
+https://raw.githubusercontent.com/Fyrhtu/morphe-shop-patches/refs/heads/main/patches-bundle.json
 ```
 
-The same source as a link: <https://morphe.software/add-source?github=Fyrhtu/morphe-shop-patches>
+That address is the bundle manifest on `main`. The release workflow writes it. It contains a `version`, a `download_url` for `patches-<version>.mpp` on a GitHub Release, a `created_at`, and a `description`. `signature_download_url` stays empty unless the release is signed.
 
-Manager resolves a GitHub repository to the bundle manifest on the `main` branch:
+The repository shorthand `github.com/Fyrhtu/morphe-shop-patches` and <https://morphe.software/add-source?github=Fyrhtu/morphe-shop-patches> do not add this source. Use the manifest URL above.
 
-<https://raw.githubusercontent.com/Fyrhtu/morphe-shop-patches/refs/heads/main/patches-bundle.json>
-
-That file is written by the release workflow. It must contain a `version`, a `download_url` for `patches-<version>.mpp` on a GitHub Release, a `created_at`, and a `description`. `signature_download_url` stays empty unless the release is signed. Until the first release exists, `version` and `download_url` are empty and Manager cannot download a bundle.
-
-After a release is published, select **Shop** (`com.shopify.arrive`). Manager expects an **XAPK**. Leave both patches enabled and patch. Shop is signed by Shopify, so the patched build cannot update over the Play Store install.
+After the source is added, select **Shop** (`com.shopify.arrive`). Manager expects an **XAPK**. Leave both patches enabled and patch. Shop is signed by Shopify, so the patched build cannot update over the Play Store install.
 
 ## Patches
 
@@ -50,7 +46,7 @@ Only 3.21.0 is declared compatible. Nearby releases may still match, because the
 
 ## Apply with Morphe Desktop CLI
 
-This is the manual path. The intended path is the source above, once a release exists.
+This is the manual path. The intended path is the source above.
 
 Morphe Desktop 2.5.0 was used for the test run. Patch the base module, or the XAPK if your CLI build accepts bundles:
 
