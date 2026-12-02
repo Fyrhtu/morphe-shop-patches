@@ -25,12 +25,11 @@ After a release is published, select **Shop** (`com.shopify.arrive`). Manager ex
 ## Patches
 
 <!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/Fyrhtu/morphe-shop-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
-| Patch | What it changes |
-| --- | --- |
-| **Default to Orders tab** | The navigation state's default is the enum name `Home`, hardcoded in the no-arg constructor that builds `(selectedTab, listOf(selectedTab))`. The patch rewrites that string to `Orders`, which is the enum name of the Orders tab. |
-| **Hide suggested deals on Orders tab** | The Orders list draws two promotional Compose sections on top of the order rows: **Buy again** (`orders_list_buy_again_section_title`) and **Deals based on your orders** (`orders_list_deals_based_on_your_orders_section_title`). Each section function returns immediately, so those sections are not emitted. Order rows, empty states, and past-order links are separate functions and are not modified. |
-
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**Shop**](PATCHES.md#shop-comshopifyarrive) | 2 | `3.21.0` | [`com.shopify.arrive`](https://play.google.com/store/apps/details?id=com.shopify.arrive) |
 <!-- PATCHES_END -->
 
 Both patches are on by default.
