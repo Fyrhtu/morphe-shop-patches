@@ -9,12 +9,18 @@ Shop 3.x is a Kotlin app (`com.shopify.shopnativeandroid`), not React Native. Th
 Paste this into Morphe Manager, under **Sources → Add source**:
 
 ```text
-https://raw.githubusercontent.com/Fyrhtu/morphe-shop-patches/refs/heads/main/patches-bundle.json
+https://github.com/Fyrhtu/morphe-shop-patches
 ```
 
-That address is the bundle manifest on `main`. The release workflow writes it. It contains a `version`, a `download_url` for `patches-<version>.mpp` on a GitHub Release, a `created_at`, and a `description`. `signature_download_url` stays empty unless the release is signed.
+Or open the one-tap link: <https://morphe.software/add-source?github=Fyrhtu/morphe-shop-patches>
 
-The repository shorthand `github.com/Fyrhtu/morphe-shop-patches` and <https://morphe.software/add-source?github=Fyrhtu/morphe-shop-patches> do not add this source. Use the manifest URL above.
+Manager turns that repository address into the bundle manifest on `main`. The release workflow writes the manifest. It contains a `version`, a `download_url` for `patches-<version>.mpp` on a GitHub Release, a `created_at`, and a `description`. `signature_download_url` stays empty unless the release is signed.
+
+If the repository address does not add the source, paste the manifest directly. Use the `/main/` form so Manager keeps the branch for updates and release channels:
+
+```text
+https://raw.githubusercontent.com/Fyrhtu/morphe-shop-patches/main/patches-bundle.json
+```
 
 After the source is added, select **Shop** (`com.shopify.arrive`). Manager expects an **XAPK**. Leave both patches enabled and patch. Shop is signed by Shopify, so the patched build cannot update over the Play Store install.
 
